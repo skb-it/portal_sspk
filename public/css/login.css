@@ -1,0 +1,88 @@
+/* ==========================================================================
+   1. GŁÓWNY UKŁAD STRONY (Grid 46% / 54%)
+   ========================================================================== */
+.auth {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. LEWY PANEL MARKI (Układ pionowy Flexbox)
+   ========================================================================== */
+.auth__brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+  background-color: var(--brand-bg);
+  color: #ffffff;
+}
+
+.arch {
+  width: 100%;
+  max-width: 340px;
+  max-height: 48vh;
+  margin: auto;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 1.5;
+}
+
+/* ==========================================================================
+   3. PRAWA KOLUMNA Z FORMULARZEM (Centrowanie Flexbox)
+   ========================================================================== */
+.auth__main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px 32px;
+  background-color: var(--bg-canvas);
+}
+
+.auth__theme {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+}
+
+.auth__column {
+  width: 100%;
+  max-width: 360px;
+}
+
+.auth__logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 24px;
+}
+
+/* Ukrycie ciemnego wariantu logo w trybie jasnym */
+.logo--dark {
+  display: none;
+}
+
+/* ==========================================================================
+   4. RESPONSYWNOŚĆ (Mobile <= 960px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .auth__brand {
+    display: none;
+  }
+
+  .auth__main {
+    padding: 56px 16px 24px;
+  }
+
+  .auth__theme {
+    top: 16px;
+    right: 16px;
+  }
+}

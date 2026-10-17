@@ -373,3 +373,110 @@
   color: var(--text-secondary);
   cursor: pointer;
 }
+
+/* ==========================================================================
+   3D. STANY INTERAKTYWNE (:hover, :focus-visible) I PRZEJŚCIA
+   ========================================================================== */
+.input,
+.btn,
+.field__suffix,
+.link,
+.check__box,
+.segmented__opt,
+.access {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 120ms ease;
+}
+
+/* Stany :hover (najechanie myszką) */
+.input:hover {
+  border-color: var(--text-tertiary);
+}
+
+.btn--primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn--ghost:hover,
+.field__suffix:hover,
+.segmented__opt:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.link--accent:hover {
+  color: var(--accent-hover);
+}
+
+.access:hover {
+  border-color: var(--border-strong);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Stany :focus-visible (nawigacja klawiaturą — klawisz Tab) */
+.input:focus-visible {
+  outline: none;
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(52, 153, 205, 0.3);
+}
+
+.btn:focus-visible,
+.field__suffix:focus-visible,
+.link:focus-visible,
+.segmented__opt:focus-visible,
+.access summary:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+.check input:focus-visible + .check__box {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(52, 153, 205, 0.3);
+}
+
+/* ==========================================================================
+   3E. DOPRACOWANIE RYSUNKU ŁUKU (.arch) W PANELU MARKI
+   ========================================================================== */
+.arch__construct {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.arch__cross {
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-dasharray: none;
+}
+
+.arch__glow {
+  fill: url(#arch-glow);
+  stroke: none;
+  opacity: 0.65;
+}
+
+.arch__line--outer {
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 1.5;
+}
+
+.arch__line--inner {
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 1;
+}
+
+.arch__tracery {
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 1;
+}

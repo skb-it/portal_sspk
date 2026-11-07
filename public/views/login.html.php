@@ -1,15 +1,37 @@
 <!doctype html>
 <html lang="pl" data-theme="light">
+<!doctype html>
+<html lang="pl" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Logowanie · Portal Samorządowca</title>
-  <script src="js/theme-init.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/login.css">
+
+  <script>
+    (function () {
+      const storageKey = 'theme';
+      let savedTheme = null;
+
+      try {
+        savedTheme = localStorage.getItem(storageKey);
+      } catch (e) {
+        savedTheme = null;
+      }
+
+      const hasSaved = savedTheme === 'light' || savedTheme === 'dark';
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      document.documentElement.dataset.theme = hasSaved
+        ? savedTheme
+        : (systemDark ? 'dark' : 'light');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/login.css">
 </head>
 <body>
   <svg width="0" height="0" class="sr-only" aria-hidden="true">
@@ -144,6 +166,6 @@
     </main>
   </div>
 
-  <script src="js/ui.js" defer></script>
+  <script src="/js/theme.js" defer></script>
 </body>
 </html>

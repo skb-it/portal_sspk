@@ -2,6 +2,8 @@
    1. DESIGN TOKENS
    ========================================================================== */
 :root {
+  color-scheme: light;
+
   /* Kolory tła */
   --bg-canvas: #fafafb;
   --bg-surface: #ffffff;
@@ -82,3 +84,42 @@ body {
   stroke-linejoin: round;
   flex-shrink: 0;
 }
+
+/* ==========================================================================
+   3. DARK THEME OVERRIDES
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Kolory tła */
+  --bg-canvas: #0f1a27;
+  --bg-surface: #142233;
+  --bg-subtle: rgba(255, 255, 255, 0.05);
+
+  /* Obramowania */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Typografia */
+  --text-primary: #eceef1;
+  --text-secondary: #a1a7b0;
+  --text-tertiary: #6c727c;
+
+  /* Akcent i marka (SSPK) */
+  --accent: #4fb3e6;
+  --accent-hover: #6cc4f0;
+  --accent-bright: #3499cd;
+  --on-accent: #07131f;
+  --brand-bg: #112942;
+
+  /* Statusy */
+  --danger: #f28b8b;
+  --danger-bg: rgba(242, 139, 139, 0.12);
+
+  
+}
+
+/* Przełączanie logo SSPK między trybem jasnym a ciemnym */
+.logo--dark { display: none; }
+html[data-theme="dark"] .logo--light { display: none; }
+html[data-theme="dark"] .logo--dark { display: block; }

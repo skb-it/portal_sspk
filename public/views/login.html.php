@@ -1,11 +1,13 @@
-<!doctype html>
-<html lang="pl" data-theme="light">
+<?php
+$e = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+?>
+
 <!doctype html>
 <html lang="pl" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Logowanie · Portal Samorządowca</title>
+  <title><?= $e($pageTitle ?? 'Logowanie') ?> · Portal Samorządowca</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -100,16 +102,17 @@
           <p>Portal dla aktywnych członków Samorządu Studenckiego PK.</p>
         </header>
 
-        <form class="auth__form" action="dashboard.html" method="get" novalidate>
-          <!-- Server-side error: remove `hidden` when credentials are rejected -->
-          <div class="form-alert" role="alert" hidden>
-            <svg class="icon"><use href="#i-alert"/></svg>
-            <span>Nieprawidłowy e-mail lub hasło. Sprawdź dane i spróbuj ponownie.</span>
-          </div>
+        <form class="auth__form" action="/login" method="post" novalidate>
+          <?php if (!empty($error)): ?>
+            <div class="form-alert" role="alert">
+              <svg class="icon"><use href="#i-alert"/></svg>
+              <span><?= $e($error) ?></span>
+            </div>
+          <?php endif; ?>
 
           <div class="field">
             <label class="field__label" for="login">E-mail lub login</label>
-            <input class="input input--lg" id="login" name="login" type="text" autocomplete="username" placeholder="jan.kowalski" required>
+            <input class="input input--lg" id="login" name="email" type="text" autocomplete="username" placeholder="jan.kowalski" value="<?= $e($email ?? '') ?>" required>
           </div>
 
           <div class="field">

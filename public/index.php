@@ -11,7 +11,7 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 $routing = new Routing();
 
-$routing->get('/login', AuthController::class, 'index');
+$routing->post('/login', AuthController::class, 'index');
 $routing->get('/dashboard', DashboardController::class, 'index');
 $routing->get('/', DefaultController::class, 'index');
 

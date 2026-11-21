@@ -5,12 +5,25 @@ declare(strict_types=1);
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
 use App\Controllers\DefaultController;
+use App\Database;
+use App\Repository\UserRepository;
 use App\Routing;
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
+session_start();
+
+$database = (new Database())->connect();
+$userRepository = new UserRepository($database);
+
 $routing = new Routing();
 
+$routing->bind(
+    AuthController::class,
+    static fn (): AuthController => new AuthController($userRepository),
+);
+
+$routing->get('/login', AuthController::class, 'index');
 $routing->post('/login', AuthController::class, 'index');
 $routing->get('/dashboard', DashboardController::class, 'index');
 $routing->get('/', DefaultController::class, 'index');

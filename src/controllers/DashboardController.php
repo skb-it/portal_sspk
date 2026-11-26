@@ -8,8 +8,15 @@ final class DashboardController extends AppController
 {
     public function index(): void
     {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: /login');
+            exit;
+        }
+
         $this->render('dashboard', [
-            'pageTitle' => 'Panel użytkownika',
+            'pageTitle' => 'Dashboard',
+            'pageCss' => 'dashboard.css',
+            'pageJs' => 'dashboard.js',
         ]);
     }
 }

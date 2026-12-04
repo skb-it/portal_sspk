@@ -9,31 +9,43 @@
 </header>
 
 <div class="widgets">
-  <!-- Upcoming events -->
-  <section class="card w-7" aria-labelledby="events-title">
-    <header class="card__head">
-      <h2 class="card__title" id="events-title">Nadchodzące</h2>
-      <a class="link" href="#">Kalendarz<svg class="icon"><use href="#i-arrow"/></svg></a>
-    </header>
-    <ul class="rows">
-      <li><a class="row event" href="#">
-        <time class="event__date" datetime="2026-10-27"><span>Wt</span><strong>27</strong></time>
-        <span class="row__main"><span class="row__title">Posiedzenie Parlamentu Studentów</span><span class="row__meta">18:00–20:30 · Sala Senacka</span></span>
-        <span class="row__aside"><span class="badge badge--outline badge--dot" style="--dot: var(--cat-1)">Posiedzenie</span><span class="event__when">jutro</span></span>
-      </a></li>
-      <li><a class="row event" href="#">
-        <time class="event__date" datetime="2026-10-29"><span>Cz</span><strong>29</strong></time>
-        <span class="row__main"><span class="row__title">Szkolenie z obsługi portalu dla nowych członków</span><span class="row__meta">16:00–17:30 · Biuro SSPK</span></span>
-        <span class="row__aside"><span class="badge badge--outline badge--dot" style="--dot: var(--cat-2)">Szkolenie</span><span class="event__when">za 3 dni</span></span>
-      </a></li>
-      <li><a class="row event" href="#">
-        <time class="event__date" datetime="2026-11-04"><span>Śr</span><strong>4</strong></time>
-        <span class="row__main"><span class="row__title">Spotkanie organizacyjne Juwenaliów 2027</span><span class="row__meta">17:00–18:30 · Online, Google Meet</span></span>
-        <span class="row__aside"><span class="badge badge--outline badge--dot" style="--dot: var(--cat-3)">Spotkanie</span><span class="event__when">za 9 dni</span></span>
-      </a></li>
-    </ul>
-  </section>
-
+<!-- Upcoming events -->
+<section class="card w-7" aria-labelledby="events-title">
+  <header class="card__head">
+    <h2 class="card__title" id="events-title">Nadchodzące</h2>
+    <a class="link" href="#">Kalendarz<svg class="icon"><use href="#i-arrow"/></svg></a>
+  </header>
+  <ul class="rows">
+    <?php if (empty($events)): ?>
+      <li class="row">
+        <span class="row__meta">Brak nadchodzących wydarzeń.</span>
+      </li>
+    <?php else: ?>
+      <?php foreach ($events as $event): ?>
+        <li>
+          <a class="row event" href="#">
+            <time class="event__date" datetime="<?= $event->getStartsAt()->format('Y-m-d') ?>">
+              <span><?= htmlspecialchars($event->getShortWeekday()) ?></span>
+              <strong><?= $event->getStartsAt()->format('j') ?></strong>
+            </time>
+            <span class="row__main">
+              <span class="row__title"><?= htmlspecialchars($event->getTitle()) ?></span>
+              <span class="row__meta">
+                <?= htmlspecialchars($event->getFormattedHours()) ?> · <?= htmlspecialchars($event->getLocation()) ?>
+              </span>
+            </span>
+            <span class="row__aside">
+              <span class="badge badge--outline badge--dot" style="--dot: <?= htmlspecialchars($event->getCategoryColorVar()) ?>">
+                <?= htmlspecialchars($event->getCategory()) ?>
+              </span>
+              <span class="event__when"><?= htmlspecialchars($event->getRelativeDayLabel()) ?></span>
+            </span>
+          </a>
+        </li>
+      <?php endforeach; ?>
+    <?php endif; ?>
+  </ul>
+</section>
   <!-- Active voting -->
   <section class="vote w-5" aria-labelledby="vote-title">
     <svg class="vote__arch" viewBox="0 0 320 520" aria-hidden="true">
@@ -56,30 +68,48 @@
     </div>
   </section>
 
-  <!-- Announcements -->
+<!-- Announcements -->
   <section class="card w-7" aria-labelledby="notices-title">
     <header class="card__head">
       <h2 class="card__title" id="notices-title">Komunikaty</h2>
       <a class="link" href="#">Wszystkie<svg class="icon"><use href="#i-arrow"/></svg></a>
     </header>
     <ul class="rows">
-      <li><article class="row notice">
-        <div class="row__main">
-          <p class="notice__top"><span class="notice__flag"><svg class="icon"><use href="#i-pushpin"/></svg>Ważne</span><span>Zarząd SSPK · 24 paź</span></p>
-          <h3 class="notice__title"><a href="#">Zmiana terminu zgłoszeń do Funduszu Inicjatyw Studenckich</a></h3>
-          <p class="notice__excerpt">Termin składania wniosków o dofinansowanie projektów przesunęliśmy na 15 listopada. Wnioski złożone po tej dacie rozpatrzymy dopiero w semestrze letnim.</p>
-        </div>
-      </article></li>
-      <li><article class="row notice">
-        <div class="row__main">
-          <p class="notice__top"><span>Zarząd SSPK · 21 paź</span></p>
-          <h3 class="notice__title"><a href="#">Sale samorządu rezerwujemy tylko przez portal</a></h3>
-          <p class="notice__excerpt">Od 1 listopada rezerwacje sal przyjmujemy wyłącznie w zakładce Rezerwacje. Prośby wysłane mailem nie będą już realizowane.</p>
-        </div>
-      </article></li>
+      <li>
+        <a class="row" href="#">
+          <span class="row__main">
+            <span class="row__title">Uchwała nr 14/2026 w sprawie podziału środków na koła naukowe</span>
+            <span class="row__meta">Prezydium SSPK · 2 godz. temu</span>
+          </span>
+          <span class="row__aside">
+            <span class="badge badge--outline badge--dot" style="--dot: var(--cat-1)">Uchwała</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="#">
+          <span class="row__main">
+            <span class="row__title">Nowe zasady rezerwacji sal w budynku Wydziału</span>
+            <span class="row__meta">Komisja Cyfryzacji · wczoraj</span>
+          </span>
+          <span class="row__aside">
+            <span class="badge badge--outline badge--dot" style="--dot: var(--cat-2)">Ogłoszenie</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="#">
+          <span class="row__main">
+            <span class="row__title">Nabór do zespołu organizacyjnego Juwenaliów 2027</span>
+            <span class="row__meta">Komisja Kultury · 3 dni temu</span>
+          </span>
+          <span class="row__aside">
+            <span class="badge badge--outline badge--dot" style="--dot: var(--cat-3)">Rekrutacja</span>
+          </span>
+        </a>
+      </li>
     </ul>
   </section>
-
   <!-- My tasks -->
   <section class="card w-5" aria-labelledby="tasks-title">
     <header class="card__head">

@@ -15,8 +15,16 @@ final class AuthController extends AppController
 
     public function index(): void
     {
+        if (isset($_SESSION['user_id'])) {
+            header('Location: /dashboard');
+            exit;
+        }
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->render('login', ['pageTitle' => 'Logowanie']);
+            $this->render('login', [
+                'pageTitle' => 'Logowanie',
+                'pageCss' => 'login.css',
+            ], null);
             return;
         }
 
@@ -28,8 +36,9 @@ final class AuthController extends AppController
         if (!$user || !password_verify($password, $user->getPasswordHash())) {
             $this->render('login', [
                 'pageTitle' => 'Logowanie',
+                'pageCss' => 'login.css',
                 'error' => 'Nieprawidłowy e-mail lub hasło.',
-            ]);
+            ], null);
             return;
         }
 

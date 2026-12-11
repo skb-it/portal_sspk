@@ -32,6 +32,8 @@ $routing->bind(
 
 $routing->get('/login', AuthController::class, 'index');
 $routing->post('/login', AuthController::class, 'index');
+$routing->get('/logout', AuthController::class, 'logout');
+$routing->post('/logout', AuthController::class, 'logout');
 $routing->get('/dashboard', DashboardController::class, 'index');
 $routing->get('/', DefaultController::class, 'index');
 

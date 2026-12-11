@@ -8,15 +8,19 @@ final class DefaultController extends AppController
 {
     public function index(): void
     {
-        $this->render('login', [
-            'pageTitle' => 'Portal Samorządowca',
-        ]);
+        if (isset($_SESSION['user_id'])) {
+            header('Location: /dashboard');
+            exit;
+        }
+
+        header('Location: /login');
+        exit;
     }
 
     public function notFound(): void
     {
         $this->render('not-found', [
             'pageTitle' => 'Nie znaleziono strony',
-        ]);
+        ], null);
     }
 }

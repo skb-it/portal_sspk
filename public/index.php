@@ -8,6 +8,7 @@ use App\Controllers\DefaultController;
 use App\Database;
 use App\Repository\UserRepository;
 use App\Routing;
+use App\Repository\EventRepository;
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -15,6 +16,7 @@ session_start();
 
 $database = (new Database())->connect();
 $userRepository = new UserRepository($database);
+$eventRepository = new EventRepository($database);
 
 $routing = new Routing();
 
@@ -23,8 +25,15 @@ $routing->bind(
     static fn (): AuthController => new AuthController($userRepository),
 );
 
+$routing->bind(
+    DashboardController::class,
+    static fn (): DashboardController => new DashboardController($eventRepository),
+);
+
 $routing->get('/login', AuthController::class, 'index');
 $routing->post('/login', AuthController::class, 'index');
+$routing->get('/logout', AuthController::class, 'logout');
+$routing->post('/logout', AuthController::class, 'logout');
 $routing->get('/dashboard', DashboardController::class, 'index');
 $routing->get('/', DefaultController::class, 'index');
 

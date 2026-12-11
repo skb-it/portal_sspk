@@ -10,6 +10,9 @@ html[data-theme="light"] {
   --app-fg-muted: #64748b;
   --app-accent: #2563eb;
   --app-accent-soft: #eff6ff;
+  --cat-1: #3b82f6;
+  --cat-2: #10b981;
+  --cat-3: #f59e0b;
 }
 
 html[data-theme="dark"] {
@@ -17,10 +20,13 @@ html[data-theme="dark"] {
   --app-surface: #111827;
   --app-surface-2: #1e293b;
   --app-border: #1f2937;
-  --app-fg: #f1f5f9;
+  --app-fg: #f1f9f9;
   --app-fg-muted: #94a3b8;
   --app-accent: #3b82f6;
   --app-accent-soft: rgba(59, 130, 246, 0.16);
+  --cat-1: #60a5fa;
+  --cat-2: #34d399;
+  --cat-3: #fbbf24;
 }
 
 html, body {

@@ -29,6 +29,21 @@ final class EventRepository
         );
     }
 
+    public function findInRange(DateTimeImmutable $from, DateTimeImmutable $until): array
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT * FROM events
+             WHERE starts_at < :until AND ends_at > :from_date
+             ORDER BY starts_at, id'
+        );
+        $stmt->execute([
+            'from_date' => $from->format('Y-m-d'),
+            'until' => $until->format('Y-m-d'),
+        ]);
+
+        return array_map([$this, 'hydrate'], $stmt->fetchAll());
+    }
+
     public function findUpcoming(int $limit = 3): array
     {
         $stmt = $this->pdo->prepare(

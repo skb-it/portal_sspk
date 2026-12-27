@@ -13,7 +13,7 @@
 <section class="card w-7" aria-labelledby="events-title">
   <header class="card__head">
     <h2 class="card__title" id="events-title">Nadchodzące</h2>
-    <a class="link" href="#">Kalendarz<svg class="icon"><use href="#i-arrow"/></svg></a>
+    <a class="link" href="/calendar">Kalendarz<svg class="icon"><use href="#i-arrow"/></svg></a>
   </header>
   <ul class="rows">
     <?php if (empty($events)): ?>

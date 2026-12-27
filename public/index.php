@@ -5,10 +5,12 @@ declare(strict_types=1);
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
 use App\Controllers\DefaultController;
+use App\Controllers\CalendarController;
 use App\Database;
 use App\Repository\UserRepository;
 use App\Routing;
 use App\Repository\EventRepository;
+
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -30,12 +32,18 @@ $routing->bind(
     static fn (): DashboardController => new DashboardController($eventRepository),
 );
 
+$routing->bind(
+    CalendarController::class,
+    static fn (): CalendarController => new CalendarController($eventRepository),
+);
+
 $routing->get('/login', AuthController::class, 'index');
 $routing->post('/login', AuthController::class, 'index');
 $routing->get('/logout', AuthController::class, 'logout');
 $routing->post('/logout', AuthController::class, 'logout');
 $routing->get('/dashboard', DashboardController::class, 'index');
 $routing->get('/', DefaultController::class, 'index');
+$routing->get('/calendar', CalendarController::class, 'index');
 
 $routeFound = $routing->dispatch(
     $_SERVER['REQUEST_METHOD'],

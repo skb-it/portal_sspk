@@ -15,7 +15,7 @@ $initials = strtoupper(substr($userEmail, 0, 2));
   <nav class="nav">
     <ul class="nav__list">
       <li><a class="nav__link" href="/dashboard" <?= $currentPath === '/dashboard' ? 'aria-current="page"' : '' ?>><svg class="icon"><use href="#i-grid"/></svg>Dashboard</a></li>
-      <li><a class="nav__link" href="#" <?= $currentPath === '/calendar' ? 'aria-current="page"' : '' ?>><svg class="icon"><use href="#i-calendar"/></svg>Kalendarz</a></li>
+      <li><a class="nav__link" href="/calendar" <?= $currentPath === '/calendar' ? 'aria-current="page"' : '' ?>><svg class="icon"><use href="#i-calendar"/></svg>Kalendarz</a></li>
       <li><a class="nav__link" href="/reservations" <?= $currentPath === '/reservations' ? 'aria-current="page"' : '' ?>><svg class="icon"><use href="#i-door"/></svg>Rezerwacje</a></li>
       <li><a class="nav__link" href="/voting" <?= $currentPath === '/voting' ? 'aria-current="page"' : '' ?>><svg class="icon"><use href="#i-vote"/></svg>Głosowania<span class="dot dot--success nav__live" title="Trwa głosowanie"></span></a></li>
       <li><a class="nav__link" href="#"><svg class="icon"><use href="#i-book"/></svg>Poradniki</a></li>

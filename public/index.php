@@ -6,6 +6,8 @@ use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
 use App\Controllers\DefaultController;
 use App\Controllers\CalendarController;
+use App\Controllers\ReservationController;
+use App\Repository\ReservationRepository;
 use App\Database;
 use App\Repository\UserRepository;
 use App\Routing;
@@ -37,6 +39,11 @@ $routing->bind(
     static fn (): CalendarController => new CalendarController($eventRepository, $userRepository),
 );
 
+$routing->bind(
+    ReservationController::class,
+    static fn (): ReservationController => new ReservationController(new ReservationRepository($database), $userRepository),
+);
+
 $routing->get('/login', AuthController::class, 'index');
 $routing->post('/login', AuthController::class, 'index');
 $routing->get('/logout', AuthController::class, 'logout');
@@ -46,6 +53,9 @@ $routing->get('/', DefaultController::class, 'index');
 $routing->get('/calendar', CalendarController::class, 'index');
 $routing->post('/calendar', CalendarController::class, 'index');
 $routing->post('/calendar/{id}/delete', CalendarController::class, 'delete');
+$routing->get('/reservations', ReservationController::class, 'index');
+$routing->post('/reservations', ReservationController::class, 'index');
+$routing->post('/reservations/{id}/cancel', ReservationController::class, 'cancel');
 
 $routeFound = $routing->dispatch(
     $_SERVER['REQUEST_METHOD'],

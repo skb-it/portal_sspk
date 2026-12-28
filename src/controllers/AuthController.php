@@ -47,6 +47,7 @@ final class AuthController extends AppController
         $_SESSION['user_id'] = $user->getId();
         $_SESSION['user_email'] = $user->getEmail();
         $_SESSION['user_permission'] = $user->getPermission();
+        $_SESSION['is_chairperson'] = $user->isChairperson();
 
         header('Location: /dashboard');
         exit;

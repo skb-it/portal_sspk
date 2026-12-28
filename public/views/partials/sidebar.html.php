@@ -1,6 +1,13 @@
 <?php
 $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $isAdmin = ($_SESSION['user_permission'] ?? '') === 'admin';
+$isChairperson = $_SESSION['is_chairperson'] ?? (($_SESSION['user_permission'] ?? '') === 'chairperson');
+$roleLabel = match (true) {
+    $isAdmin && $isChairperson => 'Admin · Przewodniczący',
+    $isChairperson => 'Przewodniczący',
+    $isAdmin => 'Komisja Cyfryzacji',
+    default => 'Członek SSPK',
+};
 $userEmail = $_SESSION['user_email'] ?? 'Użytkownik';
 $initials = strtoupper(substr($userEmail, 0, 2));
 ?>
@@ -45,7 +52,7 @@ $initials = strtoupper(substr($userEmail, 0, 2));
         <span class="avatar avatar--md" aria-hidden="true"><?= htmlspecialchars($initials) ?></span>
         <span class="user-menu__text">
           <span class="user-menu__name"><?= htmlspecialchars($userEmail) ?></span>
-          <span class="user-menu__role"><?= $isAdmin ? 'Komisja Cyfryzacji' : 'Członek SSPK' ?></span>
+          <span class="user-menu__role"><?= $roleLabel ?></span>
         </span>
         <svg class="icon faint"><use href="#i-chevron-down"/></svg>
       </summary>

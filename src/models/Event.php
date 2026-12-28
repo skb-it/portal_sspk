@@ -14,12 +14,23 @@ final class Event{
         private string $category,
         private DateTimeImmutable $startsAt,
         private DateTimeImmutable $endsAt,
+        private ?int $createdBy,
         ) {   
         }
         
         public function getId(): ?int
         {
             return $this->id;
+        }
+
+        public function getCreatedBy(): ?int
+        {
+            return $this->createdBy;
+        }
+
+        public function canBeDeletedBy(User $user): bool
+        {
+            return $user->isAdmin() || ($this->createdBy !== null && $this->createdBy === $user->getId());
         }
 
         public function getTitle(): string

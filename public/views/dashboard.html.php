@@ -31,7 +31,10 @@
             <span class="row__main">
               <span class="row__title"><?= htmlspecialchars($event->getTitle()) ?></span>
               <span class="row__meta">
-                <?= htmlspecialchars($event->getFormattedHours()) ?> · <?= htmlspecialchars($event->getLocation()) ?>
+                <?= htmlspecialchars($event->getFormattedHours()) ?>
+                <?php if ($event->getLocation() !== ''): ?>
+                  · <?= htmlspecialchars($event->getLocation()) ?>
+                <?php endif; ?>
               </span>
             </span>
             <span class="row__aside">

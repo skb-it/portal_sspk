@@ -34,7 +34,7 @@ $routing->bind(
 
 $routing->bind(
     CalendarController::class,
-    static fn (): CalendarController => new CalendarController($eventRepository),
+    static fn (): CalendarController => new CalendarController($eventRepository, $userRepository),
 );
 
 $routing->get('/login', AuthController::class, 'index');
@@ -44,6 +44,8 @@ $routing->post('/logout', AuthController::class, 'logout');
 $routing->get('/dashboard', DashboardController::class, 'index');
 $routing->get('/', DefaultController::class, 'index');
 $routing->get('/calendar', CalendarController::class, 'index');
+$routing->post('/calendar', CalendarController::class, 'index');
+$routing->post('/calendar/{id}/delete', CalendarController::class, 'delete');
 
 $routeFound = $routing->dispatch(
     $_SERVER['REQUEST_METHOD'],

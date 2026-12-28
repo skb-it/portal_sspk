@@ -15,6 +15,7 @@ final class User
         private string $permission = 'member',
         private ?DateTimeImmutable $createdAt = null,
         private ?DateTimeImmutable $updatedAt = null,
+        private bool $isChairperson = false,
     ) {
     }
 
@@ -56,5 +57,10 @@ final class User
     public function isAdmin(): bool
     {
         return $this->permission === 'admin';
+    }
+
+    public function isChairperson(): bool
+    {
+        return $this->permission === 'chairperson' || $this->isChairperson;
     }
 }

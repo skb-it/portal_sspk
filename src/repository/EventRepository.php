@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use App\Model\User;
 use App\Model\Event;
 
 use DateTimeImmutable;
@@ -25,8 +24,38 @@ final class EventRepository
             $row['location'],
             $row['category'],
             new DateTimeImmutable($row['starts_at']),
-            new DateTimeImmutable($row['ends_at'])
+            new DateTimeImmutable($row['ends_at']),
+            $row['created_by'] === null ? null : (int) $row['created_by'],
         );
+    }
+
+    public function add(Event $event): void
+    {
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO events (title, location, category, starts_at, ends_at, created_by)
+             VALUES (:title, :location, :category, :starts_at, :ends_at, :created_by)'
+        );
+        $stmt->execute([
+            'title' => $event->getTitle(),
+            'location' => $event->getLocation(),
+            'category' => $event->getCategory(),
+            'starts_at' => $event->getStartsAt()->format('Y-m-d H:i:s'),
+            'ends_at' => $event->getEndsAt()->format('Y-m-d H:i:s'),
+            'created_by' => $event->getCreatedBy(),
+        ]);
+    }
+
+    public function deleteForUser(int $eventId, int $userId): bool
+    {
+        // Sprawdzenie uprawnień i usunięcie wykonujemy w jednym zapytaniu.
+        $stmt = $this->pdo->prepare(
+            "DELETE FROM events e USING users u
+             WHERE e.id = :event_id AND u.id = :user_id
+               AND (e.created_by = u.id OR u.permission = 'admin')"
+        );
+        $stmt->execute(['event_id' => $eventId, 'user_id' => $userId]);
+
+        return $stmt->rowCount() === 1;
     }
 
     public function findInRange(DateTimeImmutable $from, DateTimeImmutable $until): array

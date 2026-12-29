@@ -76,6 +76,9 @@
 }
 .pin__input::placeholder { color: rgba(255,255,255,0.6); }
 .pin .btn { background: #ffffff; color: #1e3a8a; font-weight: 600; }
+.vote__title { overflow-wrap: anywhere; }
+.pin a.btn { align-self: flex-start; text-decoration: none; }
+.pin__row { flex-wrap: wrap; }
 .pin__help, .pin__error { margin: 0; font-size: 0.75rem; opacity: 0.85; }
 .pin__error { color: #fecaca; font-weight: 500; }
 

@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Repository\EventRepository;
+use App\Repository\VotingRepository;
 
 final class DashboardController extends AppController
 {
     public function __construct(
-        private EventRepository $eventRepository
+        private EventRepository $eventRepository,
+        private VotingRepository $voting,
     ) {}
 
     public function index(): void
@@ -25,7 +27,9 @@ final class DashboardController extends AppController
             'pageTitle' => 'Dashboard',
             'pageCss' => 'dashboard.css',
             'pageJs' => 'dashboard.js',
-            'events' => $events
+            'events' => $events,
+            'activePoll' => $this->voting->current($_SESSION['user_id']),
+            'votingToken' => $_SESSION['voting_csrf'] ??= bin2hex(random_bytes(32)),
         ]);
     }
 }

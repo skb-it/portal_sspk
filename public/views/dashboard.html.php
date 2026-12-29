@@ -56,18 +56,16 @@
       <path class="thin" d="M38 520V262.5A262 262 0 0 1 160 30.6A262 262 0 0 1 282 262.5V520M38 262.5H282M110 140V520M160 90V520M210 140V520"/>
     </svg>
     <div class="vote__content">
-      <p class="vote__live"><span class="dot dot--live"></span>Na żywo</p>
-      <h2 class="vote__title" id="vote-title">Posiedzenie Parlamentu: głosowanie nad uchwałą budżetową</h2>
-      <p class="vote__meta">Zamknięcie o 20:30 · oddano 17 z 24 głosów</p>
-      <form class="pin" action="/voting" method="get" novalidate>
-        <label class="pin__label" for="pin">Kod sesji</label>
-        <div class="pin__row">
-          <input class="pin__input mono" id="pin" name="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-describedby="pin-help pin-error">
-          <button class="btn" type="submit">Wejdź do sali<svg class="icon"><use href="#i-arrow"/></svg></button>
-        </div>
-        <p class="pin__help" id="pin-help">6-cyfrowy kod poda przewodniczący posiedzenia.</p>
-        <p class="pin__error" id="pin-error" role="alert" hidden>Kod ma 6 cyfr. Sprawdź go z przewodniczącym.</p>
-      </form>
+      <?php if ($activePoll): ?>
+        <p class="vote__live"><span class="dot dot--live"></span>Na żywo</p>
+        <h2 class="vote__title" id="vote-title"><?= htmlspecialchars($activePoll['title']) ?></h2>
+        <p class="vote__meta">Zamknięcie o <?= (new DateTimeImmutable($activePoll['closes_at']))->setTimezone(new DateTimeZone('Europe/Warsaw'))->format('H:i') ?> · Oddane głosy <?= $activePoll['total'] ?>/<?= $activePoll['present'] ?></p>
+        <?php require __DIR__ . '/partials/voting-entry.html.php'; ?>
+      <?php else: ?>
+        <p class="vote__live"><svg class="icon"><use href="#i-vote"/></svg>Głosowania</p>
+        <h2 class="vote__title" id="vote-title">Obecnie nie trwa żadne głosowanie</h2>
+        <div class="pin"><a class="btn" href="/voting">Przejdź do głosowań <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <?php endif; ?>
     </div>
   </section>
 

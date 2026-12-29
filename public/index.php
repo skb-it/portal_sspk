@@ -7,6 +7,8 @@ use App\Controllers\DashboardController;
 use App\Controllers\DefaultController;
 use App\Controllers\CalendarController;
 use App\Controllers\ReservationController;
+use App\Controllers\VotingController;
+use App\Repository\VotingRepository;
 use App\Repository\ReservationRepository;
 use App\Database;
 use App\Repository\UserRepository;
@@ -21,6 +23,7 @@ session_start();
 $database = (new Database())->connect();
 $userRepository = new UserRepository($database);
 $eventRepository = new EventRepository($database);
+$votingRepository = new VotingRepository($database);
 
 $routing = new Routing();
 
@@ -31,7 +34,12 @@ $routing->bind(
 
 $routing->bind(
     DashboardController::class,
-    static fn (): DashboardController => new DashboardController($eventRepository),
+    static fn (): DashboardController => new DashboardController($eventRepository, $votingRepository),
+);
+
+$routing->bind(
+    VotingController::class,
+    static fn (): VotingController => new VotingController($votingRepository, $userRepository),
 );
 
 $routing->bind(
@@ -56,6 +64,13 @@ $routing->post('/calendar/{id}/delete', CalendarController::class, 'delete');
 $routing->get('/reservations', ReservationController::class, 'index');
 $routing->post('/reservations', ReservationController::class, 'index');
 $routing->post('/reservations/{id}/cancel', ReservationController::class, 'cancel');
+$routing->get('/voting', VotingController::class, 'index');
+$routing->post('/voting', VotingController::class, 'create');
+$routing->get('/voting/{id}', VotingController::class, 'room');
+$routing->get('/voting/{id}/status', VotingController::class, 'status');
+$routing->post('/voting/{id}/join', VotingController::class, 'join');
+$routing->post('/voting/{id}/vote', VotingController::class, 'vote');
+$routing->post('/voting/{id}/close', VotingController::class, 'close');
 
 $routeFound = $routing->dispatch(
     $_SERVER['REQUEST_METHOD'],

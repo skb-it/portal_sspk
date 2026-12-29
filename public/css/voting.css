@@ -1,0 +1,185 @@
+.voting, .room {
+  --gap: clamp(1rem, 2vw, 1.6rem);
+  font-size: var(--fs-body);
+  overflow-wrap: anywhere;
+}
+.voting { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+.voting .page-head { margin-bottom: 0; }
+.voting a, .room-bar a { text-decoration: none; }
+.poll-panel {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--r-lg);
+  padding: var(--gap);
+  min-width: 0;
+}
+.poll-panel h2, .ballot legend {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.poll-panel h2 .icon, .poll-history .icon { color: var(--app-accent); }
+.poll-note, .pin__help { color: var(--app-fg-muted); font-weight: 400; font-size: var(--fs-ui); }
+.poll-error { background: var(--danger-bg); color: var(--danger); padding: 1rem; border-radius: var(--r-md); }
+.poll-create { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; gap: 1rem; }
+.poll-create label, .pin__label { font-weight: 500; }
+.poll-create input, .poll-create textarea, .pin__input {
+  display: block;
+  width: 100%;
+  margin-top: .4rem;
+  padding: .65rem .8rem;
+  background: var(--app-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  resize: vertical;
+}
+.poll-create :is(input, textarea):focus, .pin__input:focus {
+  outline: 3px solid var(--app-accent-soft);
+  border-color: var(--app-accent);
+}
+.poll-wide { grid-column: 1 / -1; }
+.poll-actions, .poll-live, .cast-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.poll-actions { border-top: 1px solid var(--app-border); padding-top: 1rem; }
+.poll-live { border-top: 3px solid var(--cat-2); }
+.poll-live > div:first-child { flex: 1 1 16rem; }
+.poll-live h2 { margin: .6rem 0 .4rem; display: block; font-size: 1.2rem; }
+.pin__row { display: flex; flex-wrap: wrap; gap: .6rem; margin: .4rem 0; }
+.pin__input { width: 8.5rem; margin: 0; text-align: center; font: 1rem var(--font-mono); letter-spacing: .2em; }
+.poll-empty { text-align: center; padding: 2.5rem 1rem; }
+.poll-empty h2 { justify-content: center; margin: .8rem 0 .4rem; }
+.poll-empty .icon { width: 2rem; height: 2rem; color: var(--app-accent); }
+.poll-empty[data-voted] .icon { color: var(--cat-2); }
+.poll-history {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.3rem;
+  color: inherit;
+  padding: 1rem 0;
+  border-top: 1px solid var(--app-border);
+}
+.poll-history:last-child { padding-bottom: 0; }
+.poll-history:hover strong { color: var(--app-accent); }
+.poll-tally { display: flex; flex-wrap: wrap; gap: .8rem; color: var(--app-fg-muted); font-size: var(--fs-ui); }
+.poll-tally b { color: var(--app-fg); margin-left: .2rem; }
+
+/* Sala głosowań */
+.room-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: .75rem;
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
+  padding: .9rem clamp(.8rem, 4vw, 4rem);
+}
+.room-bar a { justify-self: start; }
+.room-bar .segmented { justify-self: end; }
+.room-time { color: var(--app-fg-muted); }
+.room-time strong { color: var(--app-fg); font-size: 1rem; margin-left: .35rem; }
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  width: min(100% - 3rem, 69rem);
+  margin: clamp(1.25rem, 4vw, 3rem) auto;
+}
+.room-rail { display: grid; gap: 1rem; }
+.room-rail h2 { justify-content: space-between; }
+.room-pin { display: block; color: var(--app-accent); font-size: 1.8rem; letter-spacing: .18em; margin: -.5rem 0 .3rem; }
+.room-rail .btn { width: 100%; justify-content: center; color: var(--danger); }
+.resolution { text-align: center; padding-bottom: 2rem; }
+.resolution svg {
+  display: block;
+  margin: 0 auto;
+  width: min(100%, 22rem);
+  stroke: var(--app-border);
+  fill: none;
+}
+.resolution use { stroke: var(--app-accent); stroke-linecap: round; stroke-linejoin: round; }
+.resolution-label { color: var(--accent); text-transform: uppercase; font-weight: 600; letter-spacing: .1em; font-size: var(--fs-caption); }
+.resolution h1 { font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.2; margin: .65rem auto 0; letter-spacing: -.025em; text-wrap: balance; }
+.resolution-description { margin: 1rem auto 0; max-width: 65ch; color: var(--app-fg-muted); white-space: pre-wrap; }
+.ballot fieldset { border: 0; min-width: 0; }
+.ballot-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 1.25rem; }
+.result--za { --tone: var(--cat-2); }
+.result--przeciw { --tone: var(--danger); }
+.result--wstrzymuje { --tone: var(--app-fg-muted); }
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  padding: 1.4rem .3rem;
+  font-weight: 600;
+  border: 1px solid var(--app-border);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  position: relative;
+}
+.option input { position: absolute; top: .7rem; right: .7rem; accent-color: var(--tone); }
+.option .icon { color: var(--tone); width: 1.7rem; height: 1.7rem; }
+.option:hover, .option:has(:checked) { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 8%, transparent); }
+.option:has(:checked) { box-shadow: inset 0 0 0 1px var(--tone); }
+.option:has(:focus-visible) { outline: 2px solid var(--app-accent); outline-offset: 3px; }
+.ballot button:disabled { opacity: .55; cursor: default; }
+.attendance { width: 85%; margin: 1.4rem auto .7rem; position: relative; }
+.attendance svg { display: block; width: 100%; fill: none; stroke: var(--app-surface-2); stroke-width: 15; stroke-linecap: round; }
+.attendance [data-arc] { stroke: var(--cat-1); }
+.attendance div { position: absolute; inset: auto 0 0; text-align: center; color: var(--app-fg-muted); }
+.attendance strong { font-size: 1.9rem; color: var(--app-fg); }
+.attendance + p { text-align: center; }
+.cast-count { padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--app-border); }
+.room progress {
+  display: block;
+  width: 100%;
+  height: .55rem;
+  margin: .7rem 0;
+  appearance: none;
+  border: 0;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--app-surface-2);
+}
+.room progress::-webkit-progress-bar { background: var(--app-surface-2); }
+.room progress::-webkit-progress-value { background: var(--tone, var(--app-accent)); }
+.room progress::-moz-progress-bar { background: var(--tone, var(--app-accent)); }
+.result { display: grid; grid-template-columns: 8.2rem 1fr 2rem; align-items: center; gap: .7rem; }
+.result b { text-align: right; }
+
+@media (max-width: 960px) {
+  .poll-history { grid-template-columns: 1fr auto; gap: .4rem; }
+  .poll-tally { grid-row: 2; }
+  .poll-history .icon { grid-column: 2; grid-row: 1 / 3; }
+}
+@media (max-width: 800px) {
+  .room { grid-template-columns: minmax(0, 1fr); width: min(100% - 2rem, 38rem); }
+  .room-rail { grid-template-columns: minmax(0, 1fr); }
+  .attendance { max-width: 12rem; }
+  .resolution svg { width: 14rem; }
+  .resolution { padding-bottom: 1.25rem; }
+}
+@media (max-width: 600px) {
+  .poll-create, .ballot-options { grid-template-columns: minmax(0, 1fr); }
+  .poll-actions .btn { width: 100%; justify-content: center; }
+  .room-bar { grid-template-columns: 1fr auto; }
+  .room-bar .segmented { display: none; }
+  .room-time { text-align: right; }
+  .room-time span { display: none; }
+  .option { flex-direction: row; padding: .85rem; gap: 1rem; }
+  .option input { position: static; order: 1; margin-left: auto; }
+  .option .icon { width: 1.3rem; height: 1.3rem; }
+}

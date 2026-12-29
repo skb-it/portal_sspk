@@ -16,7 +16,11 @@
     <div class="ai-msg ai-msg--bot">
       <p>Trzy sprawy na dziś:</p>
       <ul>
-        <li>Trwa głosowanie nad uchwałą budżetową, zamknięcie o 20:30.<span class="ai-cite">Głosowanie</span></li>
+        <?php if (!empty($activePoll)): ?>
+          <li>Trwa głosowanie „<?= htmlspecialchars($activePoll['title']) ?>”. <a class="ai-cite" href="/voting">Wejdź do sali</a></li>
+        <?php else: ?>
+          <li>Sprawdź ostatnie wyniki w <a class="ai-cite" href="/voting">archiwum głosowań</a>.</li>
+        <?php endif; ?>
         <li>Faktura za catering jest po terminie od 24 października.<span class="ai-cite">Zadanie</span></li>
         <li>2 prośby o dostęp czekają dłużej niż 3 dni.<span class="ai-cite">Komisja</span></li>
       </ul>
